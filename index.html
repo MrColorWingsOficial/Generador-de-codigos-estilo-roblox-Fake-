@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Códigos Roblox</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #111; 
+      color: #fff; 
+      text-align: center; 
+      padding: 40px; 
+    }
+    button { 
+      padding: 12px 24px; 
+      font-size: 18px; 
+      margin-top: 20px; 
+      cursor: pointer; 
+      border: none; 
+      border-radius: 8px;
+      background: #00c853;
+      color: #fff;
+    }
+    #codigo {
+      margin-top: 30px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #00e676;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 Generador de Códigos Roblox (Fake)</h1>
+  <p>Haz clic en el botón para generar un código ficticio.</p>
+  <button onclick="generarCodigo()">Generar Código</button>
+  <div id="codigo">Aquí aparecerá tu código</div>
+
+  <script>
+    function generarCodigo() {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      function bloque(largo) {
+        let txt = "";
+        for (let i = 0; i < largo; i++) {
+          txt += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return txt;
+      }
+      const codigo = `${bloque(5)}-${bloque(5)}-${bloque(5)}`;
+      document.getElementById("codigo").textContent = codigo;
+    }
+  </script>
+</body>
+</html>
